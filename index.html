@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tracking Olahraga</title>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f4f4f4;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .container{
+      background:white;
+      padding:30px;
+      width:350px;
+      border-radius:15px;
+      box-shadow:0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h2{
+      text-align:center;
+      color:green;
+    }
+
+    input, select{
+      width:100%;
+      padding:10px;
+      margin-top:10px;
+      border-radius:8px;
+      border:1px solid #ccc;
+    }
+
+    button{
+      width:100%;
+      padding:10px;
+      margin-top:15px;
+      background:green;
+      color:white;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:darkgreen;
+    }
+
+    .hasil{
+      margin-top:20px;
+      background:#eef;
+      padding:10px;
+      border-radius:10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Tracking Olahraga</h2>
+
+  <input type="text" id="nama" placeholder="Input Nama">
+
+  <input type="number" id="target" placeholder="Target Langkah">
+
+  <select id="olahraga">
+    <option>Lari</option>
+    <option>Jalan</option>
+    <option>Sepeda</option>
+  </select>
+
+  <input type="number" id="langkah" placeholder="Jumlah Langkah">
+
+  <input type="number" id="kalori" placeholder="Kalori">
+
+  <button onclick="simpanData()">Simpan Data</button>
+
+  <div class="hasil" id="hasil"></div>
+</div>
+
+<script>
+function simpanData(){
+
+  let nama = document.getElementById("nama").value;
+  let target = document.getElementById("target").value;
+  let olahraga = document.getElementById("olahraga").value;
+  let langkah = document.getElementById("langkah").value;
+  let kalori = document.getElementById("kalori").value;
+
+  let status = langkah >= target ? 
+  "Target Tercapai 🎉" : 
+  "Target Belum Tercapai";
+
+  document.getElementById("hasil").innerHTML = `
+    <h3>Hasil Tracking</h3>
+    Nama: ${nama} <br>
+    Olahraga: ${olahraga} <br>
+    Langkah: ${langkah} <br>
+    Kalori: ${kalori} <br>
+    Status: <b>${status}</b>
+  `;
+}
+</script>
+
+</body>
+</html>
